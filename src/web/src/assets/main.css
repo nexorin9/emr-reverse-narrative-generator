@@ -1,0 +1,468 @@
+/**
+ * 全局样式表
+ * 病历逆向叙事生成器
+ */
+
+/* CSS Variables */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --success-color: #22c55e;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --text-primary: #333;
+    --text-secondary: #666;
+    --text-muted: #999;
+    --bg-light: #f8f9fa;
+    --border-color: #e0e0e0;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-light);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+    opacity: 0.7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* 文本高亮类 */
+.text-highlight {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-highlight-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-highlight-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 输入框样式 */
+.input-highlight {
+    position: relative;
+}
+
+.input-highlight textarea {
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-highlight textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* 字符统计高亮 */
+.char-count-warning {
+    color: var(--warning-color) !important;
+}
+
+.char-count-danger {
+    color: var(--danger-color) !important;
+}
+
+/* 卡片展开/折叠动画 */
+.collapse-transition {
+    transition: all var(--transition-normal);
+    overflow: hidden;
+}
+
+.collapse-enter-active,
+.collapse-leave-active {
+    transition: all var(--transition-normal);
+}
+
+.collapse-enter-from,
+.collapse-leave-to {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* 折叠卡片样式 */
+.collapsible-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow var(--transition-fast);
+}
+
+.collapsible-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.collapsible-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    background: white;
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--transition-fast);
+}
+
+.collapsible-card-header:hover {
+    background: var(--bg-light);
+}
+
+.collapsible-card-header.active {
+    border-bottom-color: var(--border-color);
+}
+
+.collapsible-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.collapsible-card-icon {
+    transition: transform var(--transition-fast);
+}
+
+.collapsible-card-icon.expanded {
+    transform: rotate(180deg);
+}
+
+.collapsible-card-body {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-normal), padding var(--transition-normal);
+}
+
+.collapsible-card-body.expanded {
+    padding: 16px 20px;
+    max-height: 2000px;
+}
+
+/* 时间线横向滚动容器 */
+.timeline-scroll-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 16px 0;
+    margin: 0 -16px;
+    scroll-behavior: smooth;
+}
+
+.timeline-horizontal {
+    display: flex;
+    gap: 24px;
+    padding: 0 16px;
+    min-width: min-content;
+}
+
+.timeline-horizontal-item {
+    flex-shrink: 0;
+    width: 200px;
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    position: relative;
+}
+
+.timeline-horizontal-item::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: -12px;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 12px solid var(--bg-light);
+}
+
+.timeline-horizontal-item:first-child::before {
+    display: none;
+}
+
+/* 置信度颜色类 */
+.confidence-high {
+    color: var(--danger-color);
+    background: #fee2e2;
+}
+
+.confidence-medium {
+    color: var(--warning-color);
+    background: #fef3c7;
+}
+
+.confidence-low {
+    color: var(--success-color);
+    background: #dcfce7;
+}
+
+/* Toast 通知样式 */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    min-width: 300px;
+    max-width: 400px;
+    animation: slideIn 0.3s ease;
+}
+
+.toast.toast-exit {
+    animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.toast-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.toast-message {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 18px;
+    padding: 0;
+    line-height: 1;
+    transition: color var(--transition-fast);
+}
+
+.toast-close:hover {
+    color: var(--text-primary);
+}
+
+.toast-success .toast-icon {
+    color: var(--success-color);
+}
+
+.toast-error .toast-icon {
+    color: var(--danger-color);
+}
+
+.toast-warning .toast-icon {
+    color: var(--warning-color);
+}
+
+.toast-info .toast-icon {
+    color: var(--primary-color);
+}
+
+/* 加载动画 */
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-spinner-lg {
+    width: 60px;
+    height: 60px;
+    border-width: 4px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 脉冲动画 */
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* 渐变动画 */
+.gradient-shift {
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 悬停效果 */
+.hover-lift {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* 差异结果样式 */
+.omission-high {
+    border-left-color: var(--danger-color) !important;
+    background: linear-gradient(90deg, #fef2f2 0%, white 100%);
+}
+
+.omission-medium {
+    border-left-color: var(--warning-color) !important;
+    background: linear-gradient(90deg, #fffbeb 0%, white 100%);
+}
+
+.omission-low {
+    border-left-color: var(--success-color) !important;
+    background: linear-gradient(90deg, #f0fdf4 0%, white 100%);
+}
+
+/* 空状态样式 */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.empty-state-description {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .toast-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+
+    .toast {
+        min-width: auto;
+        max-width: none;
+    }
+}
